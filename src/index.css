@@ -1,0 +1,457 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   UNITY EDITOR SKIN — flat, sharp corners, dense panels, blue selection
+   Unlayered rules intentionally override Tailwind's layered utilities.
+   ========================================================================== */
+
+:root {
+  --u-window: #2b2b2b;
+  --u-toolbar: #333333;
+  --u-panel: #2b2b2b;
+  --u-box: #383838;
+  --u-box-alt: #333333;
+  --u-input: #1e1e1e;
+  --u-border: #1b1b1b;
+  --u-line: #444444;
+  --u-hover: #454545;
+  --u-text: #d6d6d6;
+  --u-dim: #9a9a9a;
+  --u-blue: #3f7fbf;
+  --u-blue-selected: #2e5b8f;
+  --u-blue-bright: #5aa9e6;
+  --u-green: #6fbf64;
+  --u-red: #cf6b6b;
+  --u-amber: #d9ab5a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #1f1f1f;
+  color: var(--u-text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "Consolas", "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kill every soft effect: no rounding, no glow, no blur, no gradients, no easing */
+#root *,
+#root *::before,
+#root *::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-image: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Controls: Unity typography & sharp 1px outlines */
+#root button,
+#root select,
+#root input,
+#root option {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  outline: none !important;
+}
+
+#root button:hover,
+#root select:hover {
+  filter: none !important;
+  transform: none !important;
+}
+
+#root input[type='text'],
+#root input[type='number'],
+#root select {
+  background-color: var(--u-input) !important;
+  border: 1px solid #141414 !important;
+  color: var(--u-text) !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+#root input[type='text']:focus,
+#root input[type='number']:focus,
+#root select:focus {
+  border-color: var(--u-blue) !important;
+}
+
+#root input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  background: var(--u-input);
+  border: 1px solid #111111;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#root input[type='checkbox']:checked {
+  background: var(--u-blue);
+}
+
+#root input[type='checkbox']:checked::after {
+  content: '✓';
+  position: absolute;
+  left: 1px;
+  top: -3px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Unity scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #292929;
+  border-left: 1px solid var(--u-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+  border: 1px solid #292929;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5d5d5d;
+}
+
+/* Unity slider */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px !important;
+  background: #1c1c1c !important;
+  border: 1px solid #141414;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 14px;
+  background: var(--u-blue-bright) !important;
+  border: 1px solid #141414 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider-magenta::-webkit-slider-thumb,
+input[type='range'].studio-slider-emerald::-webkit-slider-thumb {
+  background: var(--u-blue-bright) !important;
+}
+
+/* ---------------- Palette translation: neon dark → Unity grey ---------------- */
+
+#root [class~='bg-[#08090D]'],
+#root [class~='bg-[#0C0E15]'],
+#root [class~='bg-[#0F1118]'] {
+  background-color: #292929 !important;
+}
+
+#root [class~='bg-[#131620]'],
+#root [class~='bg-[#161924]'],
+#root [class~='bg-[#141722]'] {
+  background-color: #333333 !important;
+}
+
+#root [class~='bg-[#1A1F2E]'],
+#root [class~='bg-[#1B2030]'],
+#root [class~='bg-[#1B2133]'],
+#root [class~='bg-[#1C2133]'],
+#root [class~='bg-[#1D2233]'],
+#root [class~='bg-[#1D2234]'],
+#root [class~='bg-[#1E2334]'],
+#root [class~='bg-[#1E2436]'],
+#root [class~='bg-[#222738]'],
+#root [class~='bg-[#23293D]'],
+#root [class~='bg-[#242B42]'],
+#root [class~='bg-[#272E46]'],
+#root [class~='bg-[#181C29]'] {
+  background-color: #3c3c3c !important;
+}
+
+#root [class~='bg-[#00F0FF]'],
+#root [class~='bg-[#57F6FF]'],
+#root [class~='bg-[#5CF6FF]'] {
+  background-color: var(--u-blue) !important;
+}
+
+#root [class~='bg-[#FF007A]'] {
+  background-color: var(--u-red) !important;
+}
+
+#root [class~='bg-[#00FF9D]'] {
+  background-color: var(--u-green) !important;
+}
+
+#root [class~='bg-[#FFB800]'] {
+  background-color: var(--u-amber) !important;
+}
+
+/* Translucent accents → flat Unity tints */
+#root [class*='bg-[#00F0FF]/'],
+#root [class*='bg-[#38BDF8]/'] {
+  background-color: rgba(63, 127, 191, 0.28) !important;
+}
+
+#root [class*='bg-[#FF007A]/'],
+#root [class*='bg-[#FF2E54]/'],
+#root [class*='bg-[#FF3366]/'] {
+  background-color: rgba(207, 107, 107, 0.22) !important;
+}
+
+#root [class*='bg-[#00FF9D]/'] {
+  background-color: rgba(111, 191, 100, 0.22) !important;
+}
+
+#root [class*='bg-[#FFB800]/'] {
+  background-color: rgba(217, 171, 90, 0.22) !important;
+}
+
+#root [class*='bg-[#A855F7]/'],
+#root [class*='bg-[#C084FC]/'] {
+  background-color: rgba(120, 140, 170, 0.22) !important;
+}
+
+/* Borders: 1px crisp dark lines, Unity blue for active accents */
+#root [class*='border-[#222738]'],
+#root [class*='border-[#1B2030]'],
+#root [class*='border-[#1D2232]'],
+#root [class*='border-[#2B324A]'],
+#root [class*='border-[#2C344B]'],
+#root [class*='border-[#2D3550]'],
+#root [class*='border-[#2E3652]'],
+#root [class*='border-[#36405E]'] {
+  border-color: var(--u-border) !important;
+}
+
+#root [class*='border-[#00F0FF]'],
+#root [class*='border-[#38BDF8]'] {
+  border-color: var(--u-blue) !important;
+}
+
+#root [class*='border-[#FF007A]'],
+#root [class*='border-[#FF2E54]'] {
+  border-color: var(--u-red) !important;
+}
+
+#root [class*='border-[#00FF9D]'] {
+  border-color: var(--u-green) !important;
+}
+
+#root [class*='border-[#FFB800]'] {
+  border-color: var(--u-amber) !important;
+}
+
+/* Text colors */
+#root [class*='text-[#F0F4FF]'] {
+  color: #dcdcdc !important;
+}
+
+#root [class*='text-[#C7D0E8]'] {
+  color: #c8c8c8 !important;
+}
+
+#root [class*='text-[#8B95B2]'] {
+  color: #9d9d9d !important;
+}
+
+#root [class*='text-[#525B76]'] {
+  color: #727272 !important;
+}
+
+#root [class*='text-[#08090D]'] {
+  color: #ffffff !important;
+}
+
+#root [class*='text-[#00F0FF]'],
+#root [class*='text-[#38BDF8]'] {
+  color: #6bb6ff !important;
+}
+
+#root [class*='text-[#00FF9D]'] {
+  color: #83cc78 !important;
+}
+
+#root [class*='text-[#FF007A]'],
+#root [class*='text-[#FF2E54]'],
+#root [class*='text-[#F472B6]'] {
+  color: #e08585 !important;
+}
+
+#root [class*='text-[#FFB800]'] {
+  color: #e5ba6b !important;
+}
+
+#root [class*='text-[#A855F7]'],
+#root [class*='text-[#C084FC]'] {
+  color: #a5b2c7 !important;
+}
+
+#root [class*='accent-[#00F0FF]'],
+#root [class*='accent-[#00FF9D]'],
+#root [class*='accent-[#FF007A]'],
+#root [class*='accent-[#FFB800]'] {
+  accent-color: var(--u-blue) !important;
+}
+
+/* ---------------- Unity structural details ---------------- */
+
+/* Panel section titles: plain flat labels, no uppercase neon */
+#root [class*='uppercase'][class*='tracking-wider'] {
+  letter-spacing: 0.02em !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: #b0b0b0 !important;
+}
+
+#root aside [class*='uppercase'][class*='tracking-wider'] {
+  font-size: 11px !important;
+}
+
+/* Inspector cards / foldouts */
+#root [class*='rounded-xl'][class*='border'][class*='p-3'],
+#root [class*='rounded-lg'][class*='border'][class*='p-3'] {
+  background-color: #333333 !important;
+  border: 1px solid #1f1f1f !important;
+}
+
+/* Top transport bar: flat inset well */
+#root header [class*='rounded-xl'] {
+  background-color: #242424 !important;
+  border: 1px solid #1a1a1a !important;
+  padding: 2px !important;
+}
+
+/* Active transport / tab buttons get Unity selection blue */
+#root header button[class*='bg-[#00F0FF]'],
+#root [class*='grid-cols-3'] > button[class*='bg-[#'],
+#root [class*='flex-1'][class*='py-1.5'][class*='bg-[#00F0FF]/16'] {
+  background-color: var(--u-blue) !important;
+  color: #ffffff !important;
+  border: 1px solid #1f1f1f !important;
+}
+
+#root header button[class*='bg-[#FF007A]/20'] {
+  background-color: var(--u-red) !important;
+  color: #ffffff !important;
+}
+
+/* Hierarchy rows: readable 27px, 1px separators, blue left selection marker */
+#root [class*='space-y-0.5'] > div[class*='px-2'] {
+  min-height: 27px;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  padding-left: 8px !important;
+  padding-right: 4px !important;
+  font-size: 12px !important;
+  border: none !important;
+  border-bottom: 1px solid #242424 !important;
+  border-left: 3px solid transparent !important;
+}
+
+#root [class*='space-y-0.5'] > div[class*='px-2'] svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Hierarchy search bar: slightly taller */
+#root aside input[type='text'] {
+  min-height: 24px;
+  font-size: 11.5px !important;
+}
+
+#root [class*='space-y-0.5'] > div[class*='bg-[#00F0FF]/14'] {
+  background-color: var(--u-blue-selected) !important;
+  border-left-color: #6bb6ff !important;
+  color: #ffffff !important;
+}
+
+/* Compact toolbar strips over viewport */
+#root [class*='backdrop-blur-md'],
+#root [class*='backdrop-blur'] {
+  background-color: #2b2b2b !important;
+  border: 1px solid #1a1a1a !important;
+  padding: 2px 4px !important;
+}
+
+/* Prefab buttons in Quick Spawn: flat grid cells */
+#root [class*='grid-cols-2'] > button[class*='p-2'] {
+  background-color: #333333 !important;
+  border: 1px solid #1f1f1f !important;
+  padding: 4px 5px !important;
+}
+
+#root [class*='grid-cols-2'] > button[class*='p-2']:hover {
+  background-color: #454545 !important;
+  border-color: var(--u-blue) !important;
+}
+
+/* Prefab accent dots: square, no glow */
+#root [class*='rounded-full'][style*='box-shadow'] {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Unity: neutral grey UI glyphs; colour stays only in swatches and status dots */
+#root header svg,
+#root aside svg,
+#root section svg {
+  color: #b6b6b6 !important;
+}
+
+/* Active tabs / tool toggles: solid Unity selection blue */
+#root button[class*='bg-[#00FF9D]/15'],
+#root button[class*='bg-[#FF007A]/15'],
+#root button[class*='bg-[#00F0FF]/15'],
+#root button[class*='bg-[#00F0FF]/16'],
+#root button[class*='bg-[#FF007A]/16'],
+#root button[class*='bg-[#00FF9D]/16'],
+#root button[class*='bg-[#00F0FF]/18'] {
+  background-color: var(--u-blue) !important;
+  color: #ffffff !important;
+  border: 1px solid #1f1f1f !important;
+}
+
+#root header button[class*='hover:border-[#FF007A]/60'] {
+  border-color: #1a1a1a !important;
+}
+
+/* Status dots: flat Unity green / amber, square */
+#root [class*='rounded-full'][class*='bg-[#00FF9D]'],
+#root [class*='rounded-full'][class*='bg-[#FFB800]'] {
+  background-color: var(--u-green) !important;
+  border-radius: 0 !important;
+  width: 6px !important;
+  height: 6px !important;
+}
